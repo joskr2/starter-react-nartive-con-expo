@@ -7,8 +7,9 @@
     "ios": "expo run:ios",
     "start": "expo start",
     "prebuild": "expo prebuild",
-    "lint": "eslint \"**/*.{js,jsx,ts,tsx}\" && prettier -c \"**/*.{js,jsx,ts,tsx,json}\"",
-    "format": "eslint \"**/*.{js,jsx,ts,tsx}\" --fix && prettier \"**/*.{js,jsx,ts,tsx,json}\" --write",
+    "lint": "biome check .",
+    "format": "biome check --write . && npm run format:tailwind",
+    "format:tailwind": "tailwind-class-sort --dir app && tailwind-class-sort --dir components",
     "web": "expo start --web"
   },
   "dependencies": {
@@ -37,13 +38,10 @@
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
+    "@biomejs/biome": "^2.4.8",
     "@types/react": "~19.1.10",
-    "eslint": "^9.25.1",
-    "eslint-config-expo": "~10.0.0",
-    "eslint-config-prettier": "^10.1.2",
-    "prettier": "^3.2.5",
+    "@kettle4ot/tailwind-class-sort": "^1.0.2",
     "tailwindcss": "^3.4.0",
-    "prettier-plugin-tailwindcss": "^0.5.11",
     "typescript": "~5.9.2"
   },
   "private": true
