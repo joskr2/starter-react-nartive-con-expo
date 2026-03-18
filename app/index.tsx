@@ -1,25 +1,17 @@
-import { Link, Stack } from 'expo-router';
+import { Host, Text } from '@expo/ui/swift-ui';
+import { Stack } from 'expo-router';
+import { Text as RNText, View } from 'react-native';
 
-import { View } from 'react-native';
-
-import { Button } from '@/components/Button';
-import { Container } from '@/components/Container';
-import { ScreenContent } from '@/components/ScreenContent';
-
-export default function Home() {
+export default function TestScreen() {
   return (
-    <View className={styles.container}>
-      <Stack.Screen options={{ title: 'Home' }} />
-      <Container>
-        <ScreenContent path="app/index.tsx" title="Home"></ScreenContent>
-        <Link href={{ pathname: '/details', params: { name: 'Dan' } }} asChild>
-          <Button title="Show Details" />
-        </Link>
-      </Container>
+    <View style={{ flex: 1, backgroundColor: '#ffffff' }}>
+      <Stack.Screen options={{ title: '@expo/ui Test' }} />
+
+      <RNText style={{ padding: 20, fontSize: 16 }}>Testing @expo/ui SwiftUI components:</RNText>
+
+      <Host style={{ flex: 1, backgroundColor: '#f0f0f0' }}>
+        <Text>Hello from SwiftUI!</Text>
+      </Host>
     </View>
   );
 }
-
-const styles = {
-  container: 'flex flex-1 bg-white',
-};
