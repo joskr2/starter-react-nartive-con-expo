@@ -24,7 +24,9 @@ export default function TestScreen() {
       {Platform.OS === 'ios' && (
         <>
           <RNText style={{ padding: 20, fontSize: 16 }}>SwiftUI Components:</RNText>
-          <Text>Hello from SwiftUI!</Text>
+          <SwiftUIHost style={{ flex: 1, backgroundColor: '#f0f0f0' }}>
+            <SwiftUIText>Hello from SwiftUI!</SwiftUIText>
+          </SwiftUIHost>
         </>
       )}
 
@@ -45,5 +47,5 @@ export default function TestScreen() {
   );
 }
 
-// SwiftUI Text - only available on iOS at compile time
-import { Text } from '@expo/ui/swift-ui';
+// SwiftUI components - only available on iOS
+import { Host as SwiftUIHost, Text as SwiftUIText } from '@expo/ui/swift-ui';
